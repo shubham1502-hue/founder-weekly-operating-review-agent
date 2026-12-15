@@ -1,0 +1,7 @@
+{
+  "runway_months": 8,
+  "churn_rate": 0.05,
+  "activation_drop": 0.02,
+  "support_growth": 0.1,
+  "nps": 35
+}

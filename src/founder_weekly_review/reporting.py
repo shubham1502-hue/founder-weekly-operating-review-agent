@@ -33,7 +33,7 @@ def render_weekly_review(analysis: dict) -> str:
         "|---|---:|---:|",
         f"| MRR | {money(latest['mrr'])} | {percent(deltas['mrr_growth'])} |",
         f"| Net New MRR | {money(latest['new_mrr'] + latest['expansion_mrr'] - latest['churn_mrr'])} | {percent(deltas['net_new_mrr_growth'])} |",
-        f"| Activation Rate | {percent(latest['activation_rate'])} | {percent(deltas['activation_delta'])} pts |",
+        f"| Activation Rate | {percent(latest['activation_rate'])} | {deltas['activation_delta']*100:.1f} pp |",
         f"| Pipeline Value | {money(latest['pipeline_value'])} | {percent(deltas['pipeline_growth'])} |",
         f"| Runway | {latest['runway_months']:.1f} months | n/a |",
         f"| Support Tickets Open | {latest['support_tickets_open']} | {percent(deltas['support_ticket_growth'])} |",
@@ -48,6 +48,8 @@ def render_weekly_review(analysis: dict) -> str:
     else:
         lines.append("- No material operating risk triggered this week.")
 
+    if analysis.get("data_quality_notes"):
+        lines.extend(["", "## Data quality notes", "", *["- " + n for n in analysis["data_quality_notes"]]])
     lines.extend(["", "## Priorities", ""])
     lines.extend(f"{index}. {priority}" for index, priority in enumerate(analysis["priorities"], start=1))
     lines.extend(["", "## Team Asks", ""])
@@ -104,7 +106,7 @@ def render_weekly_review_html(analysis: dict) -> str:
     <tbody>
       <tr><td>MRR</td><td>{money(latest['mrr'])}</td><td>{percent(deltas['mrr_growth'])}</td></tr>
       <tr><td>Net New MRR</td><td>{money(latest['new_mrr'] + latest['expansion_mrr'] - latest['churn_mrr'])}</td><td>{percent(deltas['net_new_mrr_growth'])}</td></tr>
-      <tr><td>Activation Rate</td><td>{percent(latest['activation_rate'])}</td><td>{percent(deltas['activation_delta'])} pts</td></tr>
+      <tr><td>Activation Rate</td><td>{percent(latest['activation_rate'])}</td><td>{deltas['activation_delta']*100:.1f} pp</td></tr>
       <tr><td>Pipeline Value</td><td>{money(latest['pipeline_value'])}</td><td>{percent(deltas['pipeline_growth'])}</td></tr>
       <tr><td>Runway</td><td>{latest['runway_months']:.1f} months</td><td>n/a</td></tr>
     </tbody>
@@ -127,6 +129,8 @@ def render_investor_update(analysis: dict) -> str:
     return "\n".join(
         [
             f"# Investor Update Draft: {latest['week']}",
+            "",
+            "Internal draft only; review reconciliation notes and obtain authorization before sharing.",
             "",
             analysis["investor_safe_summary"],
             "",

@@ -15,10 +15,12 @@
 | `activation_rate` | Yes | Decimal activation rate, for example `0.62` for 62%. |
 | `pipeline_value` | Yes | Current sales pipeline value as a number. |
 | `cash_balance` | Yes | Current cash balance as a number. |
-| `burn` | Yes | Weekly or monthly burn value used by the operating review. |
+| `burn` | Yes | Nonnegative burn value; period unspecified in legacy schema. No burn-derived ratios are reported until timing is defined. |
 | `runway_months` | Yes | Remaining runway in months, for example `9.3`. |
 | `support_tickets_open` | Yes | Count of unresolved support tickets. |
 | `nps` | Yes | Net Promoter Score as a number. |
 | `product_issues_open` | Yes | Count of unresolved product issues. |
 
 Keep private company, customer, investor, or employee data out of public forks. Copy this schema into a private tracker before using real metrics.
+
+The CSV is synthetic. Use contiguous ISO weeks, explicit values and consistent definitions. MRR and customer roll-forward differences are flagged for investigation; they may reflect adjustments or timing, not necessarily errors. All investor-facing text requires review and publication authorization.

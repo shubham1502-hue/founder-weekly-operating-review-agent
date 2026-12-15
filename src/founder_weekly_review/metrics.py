@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import csv
 import io
+import math
+import re
+from datetime import date
+from urllib.parse import urlparse
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.request import urlopen
@@ -40,7 +44,10 @@ def _float(row: dict[str, str], key: str) -> float:
 
 
 def _int(row: dict[str, str], key: str) -> int:
-    return int(float(row[key]))
+    value = float(row[key])
+    if not math.isfinite(value) or value < 0 or not value.is_integer():
+        raise ValueError(f"Invalid nonnegative whole count: {key}")
+    return int(value)
 
 
 def load_metrics(path: Path) -> list[WeeklyMetrics]:
@@ -48,14 +55,24 @@ def load_metrics(path: Path) -> list[WeeklyMetrics]:
         return parse_metrics_csv(handle)
 
 
-def load_metrics_from_url(url: str) -> list[WeeklyMetrics]:
+def load_metrics_from_url(url: str, expected_start=None, expected_end=None) -> list[WeeklyMetrics]:
+    if not expected_start or not expected_end:
+        raise ValueError("Published inputs require expected first and last weeks.")
+    if urlparse(url).scheme != "https":
+        raise ValueError("Published input must use HTTPS.")
     with urlopen(url, timeout=20) as response:
         payload = response.read().decode("utf-8-sig")
-    return parse_metrics_csv(io.StringIO(payload))
+    rows = parse_metrics_csv(io.StringIO(payload))
+    validate_weeks(rows, expected_start, expected_end)
+    return rows
 
 
 def parse_metrics_csv(handle) -> list[WeeklyMetrics]:
-    rows = list(csv.DictReader(handle))
+    reader = csv.DictReader(handle, strict=True)
+    fields = reader.fieldnames or []
+    if len(set(fields)) != len(fields):
+        raise ValueError('Duplicate CSV headers.')
+    rows = list(reader)
 
     if len(rows) < 2:
         raise ValueError("At least two weeks of metrics are required.")
@@ -65,6 +82,8 @@ def parse_metrics_csv(handle) -> list[WeeklyMetrics]:
     if missing:
         raise ValueError(f"Missing required columns: {', '.join(sorted(missing))}")
 
+    if any(None in row or any(not (row.get(k) or '').strip() for k in required) for row in rows):
+        raise ValueError('Missing required metric or unexpected extra CSV value.')
     metrics = [
         WeeklyMetrics(
             week=row["week"],
@@ -86,4 +105,33 @@ def parse_metrics_csv(handle) -> list[WeeklyMetrics]:
         )
         for row in rows
     ]
+    validate_weeks(metrics)
     return metrics
+
+
+def week_date(value):
+    if not re.fullmatch(r"[0-9]{4}-W[0-9]{2}", value):
+        raise ValueError("Use ISO week YYYY-Www.")
+    year, week = map(int, value.split("-W"))
+    return date.fromisocalendar(year, week, 1)
+
+
+def validate_weeks(rows, expected_start=None, expected_end=None):
+    if len(rows) < 2:
+        raise ValueError("At least two weeks of metrics are required.")
+    dates = [week_date(row.week) for row in rows]
+    if any((b-a).days != 7 for a, b in zip(dates, dates[1:])):
+        raise ValueError("Weeks must be consecutive, unique and oldest to newest.")
+    if (expected_start is None) != (expected_end is None):
+        raise ValueError("Supply both expected weeks.")
+    if expected_start is not None and (dates[0] != week_date(expected_start) or dates[-1] != week_date(expected_end)):
+        raise ValueError("Input does not match expected reporting window.")
+    for row in rows:
+        for name in WeeklyMetrics.__dataclass_fields__:
+            if name == "week":
+                continue
+            v = getattr(row, name)
+            if not math.isfinite(v) or (name != "nps" and v < 0):
+                raise ValueError(f"Invalid metric: {name}")
+        if not 0 <= row.activation_rate <= 1 or not -100 <= row.nps <= 100:
+            raise ValueError("Invalid activation or NPS range.")

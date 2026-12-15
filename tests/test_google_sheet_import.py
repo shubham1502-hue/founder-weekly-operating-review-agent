@@ -25,7 +25,7 @@ class GoogleSheetImportTests(unittest.TestCase):
         with patch("founder_weekly_review.metrics.urlopen", return_value=FakeResponse()) as urlopen:
             with self.subTest("run"):
                 with unittest.mock.patch("founder_weekly_review.cli.write_outputs") as write_outputs:
-                    result = main(["--google-sheet-csv-url", "https://docs.google.com/spreadsheets/d/example/export?format=csv"])
+                    result = main(["--google-sheet-csv-url", "https://docs.google.com/spreadsheets/d/example/export?format=csv", "--expected-start", "2026-W01", "--expected-end", "2026-W02"])
 
         self.assertEqual(result, 0)
         urlopen.assert_called_once()
