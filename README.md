@@ -1,5 +1,9 @@
 # Founder Weekly Operating Review Agent
 
+> **Maintenance status**
+>
+> Active maintenance has ended. The CLI supports published Google Sheets CSV input and [configurable thresholds](https://github.com/shubham1502-hue/founder-weekly-operating-review-agent/issues/3). The remaining roadmap ideas carry no delivery commitment. Treat generated reports as drafts for review.
+
 Generate a founder-ready weekly operating review from startup metrics and company context.
 
 <!-- FOUNDER_OS_STANDARD_README -->
@@ -130,7 +134,7 @@ Optional public examples: [Revenue Engine](https://github.com/shubham1502-hue/fo
 
 This is not a dashboard. It is the weekly operating review that turns metrics into decisions and next actions.
 
-## Roadmap
+## Historical roadmap
 
 - Google Sheets import
 - Notion export
@@ -138,9 +142,9 @@ This is not a dashboard. It is the weekly operating review that turns metrics in
 - board pack handoff
 - AI-assisted narrative review
 
-## Contributing
+## Contributions
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) if present. Practical improvements are welcome when they make the workflow easier to fork, run, or adapt.
+Thank you to everyone who contributed. The commit history and past reviews preserve that work. Please use a fork for further development.
 
 ## License
 
