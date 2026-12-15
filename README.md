@@ -23,12 +23,7 @@ Generate a founder-ready weekly operating review from startup metrics and compan
 
 ## Non-technical starting point
 
-If you are a founder and want the no-code version first, start with the matching kit in:
-[Founder OS Adoption Kit](https://github.com/shubham1502-hue/founder-os-adoption-kit)
-
-This repo is the deeper module. The adoption kit gives you the simple template, sample input, founder prompt, and sample output.
-
-Start with the [Weekly Review Kit](https://github.com/shubham1502-hue/founder-os-adoption-kit/tree/main/starter-kits/weekly-review-kit).
+Read [the sample weekly review](docs/sample_weekly_operating_review.md) and inspect [the metrics schema](docs/weekly_metrics_schema.md). The historical sample predates the latest reporting controls; regenerate the report before interpreting it.
 
 ## The founder problem
 
@@ -125,61 +120,11 @@ Customize these before using the repo for a real company:
 - review sections
 - decision owners
 
-## Standalone or integrated
+## Operating context and handoff
 
-Standalone:
-Use this repo by itself if you only need a weekly founder operating review from metrics, risks, asks, and company context. Fork it, replace the sample input, run the workflow or copy the templates, and use the main output in your next founder review.
+This tool runs independently. Collect weekly metrics and supporting evidence from the relevant finance, sales, onboarding, customer success, product and hiring owners. Review the headline, risks, priorities and team asks before approving the next operating plan. Reconcile reported metrics and obtain authorization before external distribution.
 
-Integrated:
-Use this repo with the Founder OS ecosystem if you want to connect it to adjacent operating workflows.
-
-- Use as the weekly review layer.
-- Pull inputs from [founder-os-revenue-engine](https://github.com/shubham1502-hue/founder-os-revenue-engine), [founder-customer-onboarding-os](https://github.com/shubham1502-hue/founder-customer-onboarding-os), [founder-retention-expansion-os](https://github.com/shubham1502-hue/founder-retention-expansion-os), [founder-ai-workflow-roi-os](https://github.com/shubham1502-hue/founder-ai-workflow-roi-os), [founder-hiring-talent-pipeline-os](https://github.com/shubham1502-hue/founder-hiring-talent-pipeline-os), and [board-pack-investor-update-agent](https://github.com/shubham1502-hue/board-pack-investor-update-agent).
-- Pull product decisions and customer signal themes from [founder-product-feedback-roadmap-os](https://github.com/shubham1502-hue/founder-product-feedback-roadmap-os).
-- Use it even if you have no other repo.
-
-## Lifecycle handoff
-
-Before:
-
-- [founder-os-revenue-engine](https://github.com/shubham1502-hue/founder-os-revenue-engine) for GTM and funnel risks.
-- [founder-customer-onboarding-os](https://github.com/shubham1502-hue/founder-customer-onboarding-os) for onboarding and activation risks.
-- [founder-retention-expansion-os](https://github.com/shubham1502-hue/founder-retention-expansion-os) for customer health, renewal risk, expansion opportunities, churn drivers, and proof opportunities.
-- [founder-ai-workflow-roi-os](https://github.com/shubham1502-hue/founder-ai-workflow-roi-os) for AI leverage priorities.
-- [founder-hiring-talent-pipeline-os](https://github.com/shubham1502-hue/founder-hiring-talent-pipeline-os) for role priorities, candidate decisions, trial projects, reference checks, offer risks, and hiring bottlenecks.
-- Weekly metrics from your internal tracker.
-
-This repo produces:
-
-- CEO-ready weekly operating review
-- Risks and decisions
-- Team asks
-- Next-week plan
-
-After:
-
-- [board-pack-investor-update-agent](https://github.com/shubham1502-hue/board-pack-investor-update-agent) for investor or board narrative.
-- Founder and leadership decisions for the next operating cycle.
-
-## Onboarding input
-
-[Founder Customer Onboarding OS](https://github.com/shubham1502-hue/founder-customer-onboarding-os) can feed the weekly operating review with onboarding health, activation risk, founder attention accounts, SLA issues, owner gaps, and next actions.
-
-## Retention and expansion input
-
-[Founder Retention Expansion OS](https://github.com/shubham1502-hue/founder-retention-expansion-os) can feed the weekly operating review with customer health, renewal risk, expansion opportunities, churn drivers, proof opportunities, and founder attention accounts.
-
-## Product roadmap input
-
-[Founder Product Feedback Roadmap OS](https://github.com/shubham1502-hue/founder-product-feedback-roadmap-os) can feed the weekly operating review with roadmap decisions, repeated customer themes, product gaps, non-product fixes, discovery needs, owner actions, and product risks.
-
-## Hiring pipeline input
-
-[Founder Hiring Talent Pipeline OS](https://github.com/shubham1502-hue/founder-hiring-talent-pipeline-os) can feed the weekly operating review with role priorities, candidate decisions, trial projects, reference checks, offer risks, and hiring bottlenecks.
-
-## Where this fits in the Founder OS
-
-Use this as the weekly cadence layer. It can absorb signals from `founder-os-revenue-engine`, `founder-customer-onboarding-os`, `founder-retention-expansion-os`, `startup-metrics-playbook`, `founder-ai-workflow-roi-os`, `founder-hiring-talent-pipeline-os`, and `board-pack-investor-update-agent`.
+Optional public examples: [Revenue Engine](https://github.com/shubham1502-hue/founder-os-revenue-engine), [Customer Onboarding](https://github.com/shubham1502-hue/founder-customer-onboarding-os), [Workflow ROI](https://github.com/shubham1502-hue/founder-ai-workflow-roi-os), and [Board Pack](https://github.com/shubham1502-hue/board-pack-investor-update-agent). They are independent examples, not required integrations.
 
 ## Why this matters
 
