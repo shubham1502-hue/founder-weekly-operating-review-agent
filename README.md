@@ -76,7 +76,7 @@ After:
 
 - Run `python -m pip install -e .`.
 - Run `PYTHONPATH=src python3 -m founder_weekly_review --metrics examples/weekly_metrics.csv --context examples/company_context.md --out outputs/demo`.
-- Or use a published Google Sheets CSV export URL: `PYTHONPATH=src python3 -m founder_weekly_review --google-sheet-csv-url "https://docs.google.com/spreadsheets/d/<sheet-id>/export?format=csv&gid=<tab-id>" --context examples/company_context.md --out outputs/demo`. Publish the sheet to the web as CSV first, keep the same columns as `examples/weekly_metrics.csv`, and do not put private company data in a public sheet.
+- Or use a published Google Sheets CSV export URL: `PYTHONPATH=src python3 -m founder_weekly_review --google-sheet-csv-url "https://docs.google.com/spreadsheets/d/<sheet-id>/export?format=csv&gid=<tab-id>" --expected-start 2026-W01 --expected-end 2026-W06 --context examples/company_context.md --out outputs/demo`. Publish the sheet to the web as CSV first, keep the same columns as `examples/weekly_metrics.csv`, and do not put private company data in a public sheet.
 - Open `docs/sample_weekly_operating_review.md` first to inspect the committed demo. After running the command, open `outputs/demo/weekly_operating_review.md` locally.
 
 ## How to fork and use this for your company
@@ -331,3 +331,7 @@ This repo is built for the founder's office job to be done: absorb messy operati
 ## License
 
 MIT
+
+## Reporting controls and configurable thresholds
+
+Use `--config examples/thresholds.json` to override risk thresholds (adapted from contributor PR #4). Rates use decimal fractions; runway uses months and NPS uses points. Unknown keys and invalid ranges fail closed. The output records the effective thresholds. Local and published inputs must contain unique consecutive ISO weeks; published input requires an operator-specified first and last week. Missing fields, invalid numbers and out-of-range values stop report generation. Nonpositive denominators yield N/A, not zero. MRR and customer roll-forward gaps are disclosed rather than silently corrected. The legacy `burn_multiple` and `pipeline_to_monthly_burn` fields are unavailable until burn period and definitions are established. The investor update is an internal draft, not verified or authorized external reporting. The checked-in historical preview predates these changes.
